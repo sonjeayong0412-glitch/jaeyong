@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="손재용의 깔끔하고 감각적인 포트폴리오 웹사이트입니다.">
+    <title>손재용 | 포트폴리오</title>
+
+    <!-- Pretendard 및 Google Fonts 불러오기 (한글 & 영문 조화용) -->
+    <link rel="stylesheet" as="style" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+
+    <!-- 외부 스타일시트 연결 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 전체 레이아웃을 중앙 정렬하기 위한 컨테이너 -->
+    <div class="container">
+
+        <!-- 메인(표지) 프로필 카드 -->
+        <header class="profile-card">
+            <!-- 프로필 사진 영역 (주변 파스텔 테두리와 그림자 적용) -->
+            <div class="profile-img-container">
+                <img src="profile.jpg" alt="손재용 프로필 사진" class="profile-img"
+                    onerror="this.src='a.png'; this.onerror=function(){this.src='https://cdn-icons-png.flaticon.com/512/3135/3135715.png';}">
+            </div>
+
+            <!-- 이름 및 학교 정보 -->
+            <h1 class="profile-name">손재용</h1>
+            <p class="profile-school-sub">부산고등학교</p>
+
+            <hr class="profile-divider">
+
+            <!-- 프로필 상세 정보 리스트 -->
+            <div class="profile-details">
+                <div class="detail-item">
+                    <span class="detail-icon">👤</span>
+                    <span class="detail-label">이름</span>
+                    <span class="detail-value">손재용</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-icon">🏫</span>
+                    <span class="detail-label">학교</span>
+                    <span class="detail-value">부산고등학교</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-icon">🎓</span>
+                    <span class="detail-label">희망 분야</span>
+                    <span class="detail-value">AI · 소프트웨어 · 빅데이터</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-icon">💬</span>
+                    <span class="detail-label">한 줄 소개</span>
+                    <span class="detail-value">"새로운 기술을 배우며 성장하는 개발자를 꿈꾸는 학생입니다."</span>
+                </div>
+            </div>
+
+            <!-- 메뉴 버튼 리스트 (가로 배치) -->
+            <nav class="menu-container">
+                <button class="menu-btn" data-target="likes-section" aria-label="좋아하는 것 보기">🩵 좋아하는 것</button>
+                <button class="menu-btn" data-target="skills-section" aria-label="잘하는 것 보기">💪 잘하는 것</button>
+                <button class="menu-btn" data-target="careers-section" aria-label="가고 싶은 진로 보기">🚀 가고 싶은 진로</button>
+                <button id="change-bg-btn" class="action-btn" aria-label="배경색 변경하기">🎨 배경색 변경</button>
+            </nav>
+        </header>
+
+        <!-- 콘텐츠 영역 (자바스크립트를 이용해 탭 클릭 시 활성화됨) -->
+        <main class="main-content">
+
+            <!-- 1. 좋아하는 것 섹션 (기본 숨김) -->
+            <section id="likes-section" class="tab-content">
+                <h2 class="section-title">🩵 내가 좋아하는 것</h2>
+                <div class="cards-container">
+                    <!-- 카드 1: 코딩 -->
+                    <div class="card">
+                        <div class="emoji-wrapper">💻</div>
+                        <h3 class="card-title">코딩</h3>
+                        <p class="card-desc">새로운 기술을 배우고 문제를 해결하며 나만의 창의적인 서비스를 만들어가는 과정을 즐깁니다.</p>
+                    </div>
+                    <!-- 카드 2: 영상 편집 -->
+                    <div class="card">
+                        <div class="emoji-wrapper">🎬</div>
+                        <h3 class="card-title">영상 편집</h3>
+                        <p class="card-desc">다양한 영상을 기획하고 컷 편집, 자막 작업 및 효과를 더해 흥미로운 스토리로 만드는 작업을 좋아합니다.</p>
+                    </div>
+                    <!-- 카드 3: 음악 감상 -->
+                    <div class="card">
+                        <div class="emoji-wrapper">🎵</div>
+                        <h3 class="card-title">음악 감상</h3>
+                        <p class="card-desc">잔잔한 인디 음악부터 활기찬 팝송까지, 다양한 장르의 음악을 들으며 일상 속에서 여유와 행복을 느낍니다.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. 잘하는 것 섹션 (기본 숨김) -->
+            <section id="skills-section" class="tab-content">
+                <h2 class="section-title">💪 내가 잘하는 것</h2>
+                <div class="cards-container">
+                    <!-- 카드 1: 코딩 -->
+                    <div class="card">
+                        <div class="emoji-wrapper">💻</div>
+                        <h3 class="card-title">코딩</h3>
+                        <p class="card-desc">HTML, CSS, JavaScript와 Python을 배우며 다양한 프로그램과 웹페이지를 만드는 것을 좋아하고 새로운 기술을 배우는
+                            것을 즐깁니다.</p>
+                    </div>
+                    <!-- 카드 2: 가르쳐주기 -->
+                    <div class="card">
+                        <div class="emoji-wrapper">👨‍🏫</div>
+                        <h3 class="card-title">가르쳐주기</h3>
+                        <p class="card-desc">친구들에게 모르는 내용을 쉽게 설명해 주는 것을 좋아하며, 함께 문제를 해결하고 성장하는 과정에서 보람을 느낍니다.</p>
+                    </div>
+                    <!-- 카드 3: 게임 -->
+                    <div class="card">
+                        <div class="emoji-wrapper">🎮</div>
+                        <h3 class="card-title">게임</h3>
+                        <p class="card-desc">다양한 게임을 즐기며 문제 해결 능력과 전략적인 사고를 키우고, 친구들과 협력하며 소통하는 시간을 좋아합니다.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. 가고 싶은 진로 섹션 (기본 숨김) -->
+            <section id="careers-section" class="tab-content">
+                <h2 class="section-title">🚀 향후 희망 진로</h2>
+                <div class="cards-container">
+                    <!-- 카드 1: 소프트웨어 전문가 -->
+                    <div class="card">
+                        <div class="emoji-wrapper">💻</div>
+                        <h3 class="card-title">소프트웨어 전문가</h3>
+                        <p class="card-desc">다양한 프로그램과 애플리케이션을 개발하여 사람들의 생활을 더욱 편리하게 만드는 소프트웨어를 설계하고 개발하는 전문가가 되고 싶습니다.
+                        </p>
+                    </div>
+                    <!-- 카드 2: AI 전문가 -->
+                    <div class="card">
+                        <div class="emoji-wrapper">🤖</div>
+                        <h3 class="card-title">AI 전문가</h3>
+                        <p class="card-desc">인공지능 기술을 활용하여 사람들에게 도움이 되는 AI 서비스를 개발하고, 미래 사회를 이끄는 혁신적인 기술을 연구하는 전문가가 되고
+                            싶습니다.</p>
+                    </div>
+                    <!-- 카드 3: 빅데이터 전문가 -->
+                    <div class="card">
+                        <div class="emoji-wrapper">📊</div>
+                        <h3 class="card-title">빅데이터 전문가</h3>
+                        <p class="card-desc">방대한 데이터를 수집하고 분석하여 의미 있는 정보를 찾아내고, 이를 통해 다양한 분야의 문제를 해결하는 빅데이터 전문가가 되고
+                            싶습니다.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- 푸터 영역: 카피라이트 -->
+        <footer class="footer">
+            <p class="copyright">&copy; 2026 손재용 | My Profile</p>
+        </footer>
+
+    </div>
+
+    <!-- 외부 자바스크립트 연결 -->
+    <script src="script.js"></script>
+</body>
+
+</html>
