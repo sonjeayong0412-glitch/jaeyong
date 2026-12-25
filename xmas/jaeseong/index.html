@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🎄 재성에게 보내는 크리스마스 카드</title>
+<style>
+/* 무엇일까 — 세 가지:
+   1) 눈 내리는 마을의 밤
+   2) 트리에 매단 이름표
+   3) 벽난로 앞 (붉은 벽돌, 초록 줄장식, 걸린 양말, 장작불)
+   고른 것: 3) 벽난로 앞. 바탕은 붉은 벽돌 벽(#8f3b2e)에 벽난로 위 초록 줄장식과 전구,
+   아래에 장작불 빛이 번지고, 크림색 카드가 벽난로 위에 세워져 있다. */
+:root{
+  --brick:#8f3b2e;
+  --brick-dark:#6f2b21;
+  --brick-light:#a84a39;
+  --mortar:#c98e78;
+  --cream:#fdf6e6;
+  --ink:#3a1f18;
+  --red:#b3271f;
+  --gold:#f3c860;
+  --green:#1d5c3f;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100dvh;position:relative;overflow-x:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
+  padding:calc(34px + env(safe-area-inset-top)) 18px calc(52px + env(safe-area-inset-bottom));
+  background-color:#8f3b2e;
+  background-image:
+    linear-gradient(335deg, rgba(255,255,255,.06) 0 2px, transparent 2px),
+    repeating-linear-gradient(0deg, var(--mortar) 0 2px, var(--brick) 2px 34px),
+    repeating-linear-gradient(90deg, var(--mortar) 0 2px, var(--brick) 2px 74px);
+  background-size:100% 100%, 100% 36px, 76px 100%;
+  background-attachment:fixed;
+  color:var(--cream);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.glow{position:fixed;inset:auto 0 0 0;position:fixed;left:0;right:0;bottom:0;height:46vh;z-index:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 130%, rgba(255,168,60,.62) 0%, rgba(255,120,30,.28) 38%, transparent 72%);
+  animation:flicker 3.2s ease-in-out infinite}
+@keyframes flicker{0%,100%{opacity:.9}35%{opacity:1}62%{opacity:.78}}
+.garland{position:fixed;left:-4%;right:-4%;top:-6px;height:74px;z-index:1;pointer-events:none}
+.top{position:relative;z-index:3;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+h1{font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:clamp(30px,8.6vw,41px);letter-spacing:-.5px;
+  margin:0;color:#fff6e2;text-shadow:0 3px 0 rgba(60,10,0,.4)}
+.sub{margin:0;font-family:Gaegu,Pretendard,sans-serif;font-size:20px;color:#ffd9b0}
+.letter{position:relative;z-index:3;width:min(100%,430px);background:var(--cream);color:var(--ink);
+  border-radius:6px;padding:32px 22px 24px;
+  border:1px solid rgba(160,110,80,.5);
+  box-shadow:0 22px 46px rgba(60,15,0,.55), 0 1px 0 rgba(255,255,255,.8) inset,
+             0 0 0 6px rgba(255,240,215,.28);
+  animation:rise .75s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.pine{position:absolute;top:-16px;left:50%;margin-left:-34px;width:68px;height:26px}
+.to{font-family:Gaegu,Pretendard,sans-serif;font-weight:700;font-size:34px;line-height:1.1;
+  margin:0 0 14px;color:var(--red);display:flex;align-items:baseline;gap:8px}
+.to small{font-size:22px;color:#9b7b68;font-weight:700}
+.rule{height:2px;background:repeating-linear-gradient(90deg,var(--green) 0 9px,transparent 9px 15px);
+  opacity:.75;margin:0 0 16px;border-radius:2px}
+.msg{font-family:Gaegu,Pretendard,sans-serif;font-size:24px;line-height:1.74;margin:0;
+  white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.from{margin:20px 0 0;text-align:right;font-family:Gaegu,Pretendard,sans-serif;font-size:24px;color:#7a5442}
+.from b{color:var(--red);font-weight:700;font-size:27px}
+.mantel{position:relative;z-index:2;width:min(112%,520px);display:flex;justify-content:space-between;gap:14px}
+.sock{width:58px;height:74px;filter:drop-shadow(0 6px 8px rgba(50,10,0,.4))}
+@media (prefers-reduced-motion:reduce){.glow,.letter{animation:none}}
+
+.cover{position:relative;z-index:3;width:min(100%,404px);display:flex;flex-direction:column;align-items:center;gap:12px;
+  text-align:center;padding:28px 20px 26px;border-radius:22px;
+  background:rgba(10,20,30,.34);
+  border:1px solid rgba(255,240,210,.28);
+  box-shadow:0 22px 46px rgba(0,0,0,.42), 0 1px 0 rgba(255,255,255,.16) inset;
+  animation:coverIn .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes coverIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+body.opened .cover{display:none}
+.env{width:132px;height:96px;animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+.cover-line{font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:clamp(20px,5.4vw,23px);
+  margin:2px 0 0;color:#fff8e8;letter-spacing:-.3px}
+.cover-to{font-family:Gaegu,Pretendard,sans-serif;font-weight:700;font-size:26px;margin:0;color:var(--gold)}
+.openbtn{font-family:Jua,Pretendard,sans-serif;font-size:19px;letter-spacing:.2px;
+  min-height:54px;padding:0 34px;margin-top:6px;border:0;border-radius:999px;
+  background:linear-gradient(180deg,#ffd978,var(--gold));color:#33240c;cursor:pointer;
+  box-shadow:0 6px 0 var(--gold-deep,#c99a2e), 0 10px 18px rgba(0,0,0,.28);
+  transition:transform .08s ease, box-shadow .08s ease}
+.openbtn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--gold-deep,#c99a2e), 0 4px 10px rgba(0,0,0,.25)}
+.letter,.tag{display:none}
+body.opened .letter,body.opened .tag{display:block}
+@media (prefers-reduced-motion:reduce){.env,.cover{animation:none}}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<svg class="garland" viewBox="0 0 400 74" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-10,6 C60,52 120,10 200,44 C280,10 340,52 410,6" fill="none" stroke="#1d5c3f" stroke-width="9" stroke-linecap="round"/>
+  <path d="M-10,4 C60,50 120,8 200,42 C280,8 340,50 410,4" fill="none" stroke="#2b7a53" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+  <g fill="#f3c860">
+    <circle cx="42" cy="34" r="4.4"/><circle cx="104" cy="22" r="4.4"/><circle cx="160" cy="34" r="4.4"/>
+    <circle cx="238" cy="34" r="4.4"/><circle cx="296" cy="22" r="4.4"/><circle cx="358" cy="34" r="4.4"/>
+  </g>
+  <g fill="#d84a3c">
+    <circle cx="72" cy="40" r="3.8"/><circle cx="132" cy="40" r="3.8"/><circle cx="200" cy="18" r="3.8"/>
+    <circle cx="268" cy="40" r="3.8"/><circle cx="328" cy="40" r="3.8"/>
+  </g>
+</svg>
+
+<header class="top">
+  <h1>메리 크리스마스</h1>
+  <p class="sub">2026년 12월 25일, 재용이 보냄</p>
+</header>
+
+<section class="cover" id="cover">
+  <svg class="env" viewBox="0 0 132 96" aria-hidden="true">
+    <rect x="4" y="10" width="124" height="82" rx="7" fill="#fdf6e7"/>
+    <path d="M4 17 L66 60 L128 17" fill="none" stroke="#d9c7a6" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M4 89 L48 54 M128 89 L84 54" stroke="#e3d3b4" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="66" cy="62" r="15" fill="#c8302a"/>
+    <path d="M66 52 v20 M58 57 l16 10 M74 57 l-16 10" stroke="#fdf6e7" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M24 22 l2.2 5 5 .5-3.7 3.3 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.3 5-.5z" fill="#f2c65a"/>
+  </svg>
+  <p class="cover-line">크리스마스 카드가 도착했어요</p>
+  <p class="cover-to">To. 재성</p>
+  <button class="openbtn" id="openbtn" type="button">카드 보기</button>
+</section>
+
+<main class="letter">
+  <svg class="pine" viewBox="0 0 68 26" aria-hidden="true">
+    <path d="M6,24 C18,8 30,20 34,6 C38,20 50,8 62,24" fill="none" stroke="#1d5c3f" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="20" cy="16" r="3" fill="#d84a3c"/><circle cx="34" cy="9" r="3" fill="#f3c860"/>
+    <circle cx="48" cy="16" r="3" fill="#d84a3c"/>
+  </svg>
+  <div class="to"><small>To.</small><span>재성</span></div>
+  <div class="rule"></div>
+  <p class="msg">재성아, 메리 크리스마스! 🎅 오늘은 공부는 잊고 맛있는 거 많이 먹고, 행복한 크리스마스 보내! 항상 야자할 때 같이 있어 줘서 고맙고, 내년에는 꼭 같은 반 하자ㅋㅋ😁</p>
+  <p class="from">from. <b>재용</b></p>
+</main>
+
+<div class="mantel" aria-hidden="true">
+  <svg class="sock" viewBox="0 0 58 74">
+    <path d="M8 6 h30 v30 c0 6 10 10 12 20 c2 10 -8 16 -18 12 c-8 -3 -10 -10 -18 -12 c-4 -1 -6 -4 -6 -8 z"
+      fill="#c8302a"/>
+    <path d="M8 6 h30 v8 h-30 z" fill="#fdf6e6"/>
+    <path d="M8 16 h30 v6 h-30 z" fill="#1d5c3f"/>
+    <path d="M8 26 h30 v5 h-30 z" fill="#fdf6e6" opacity=".9"/>
+  </svg>
+  <svg class="sock" viewBox="0 0 58 74">
+    <path d="M8 6 h30 v30 c0 6 10 10 12 20 c2 10 -8 16 -18 12 c-8 -3 -10 -10 -18 -12 c-4 -1 -6 -4 -6 -8 z"
+      fill="#1d5c3f"/>
+    <path d="M8 6 h30 v8 h-30 z" fill="#fdf6e6"/>
+    <path d="M8 16 h30 v6 h-30 z" fill="#c8302a"/>
+    <path d="M8 26 h30 v5 h-30 z" fill="#fdf6e6" opacity=".9"/>
+  </svg>
+  <svg class="sock" viewBox="0 0 58 74">
+    <path d="M8 6 h30 v30 c0 6 10 10 12 20 c2 10 -8 16 -18 12 c-8 -3 -10 -10 -18 -12 c-4 -1 -6 -4 -6 -8 z"
+      fill="#f3c860"/>
+    <path d="M8 6 h30 v8 h-30 z" fill="#fdf6e6"/>
+    <path d="M8 16 h30 v6 h-30 z" fill="#c8302a"/>
+    <path d="M8 26 h30 v5 h-30 z" fill="#1d5c3f"/>
+  </svg>
+</div>
+
+<script>
+  (function(){
+    var btn = document.getElementById('openbtn');
+    if (!btn) return;
+    btn.addEventListener('click', function(){
+      document.body.classList.add('opened');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  })();
+</script>
+</body>
+</html>

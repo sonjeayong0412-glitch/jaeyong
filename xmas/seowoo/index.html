@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🎄 서우에게 보내는 크리스마스 카드</title>
+<style>
+/* 무엇일까 — 세 가지:
+   1) 눈 내리는 마을의 밤 (남색 하늘, 달, 불 켜진 집들, 소나무, 눈)
+   2) 크리스마스 트리에 매단 이름표 (짙은 숲, 전구, 금색 리본)
+   3) 벽난로 앞 (붉은 벽돌, 장식한 줄, 걸린 양말, 장작불)
+   고른 것: 1) 눈 내리는 마을의 밤. 바탕은 남색 하늘(#0a1a2f)에서 언 덕(#1b3a4a),
+   달과 별이 있고 앞쪽에 눈 쌓인 집과 소나무가 서고, 크림색 편지지가 그 위에 놓인다. */
+:root{
+  --night1:#071527;
+  --night2:#0e2340;
+  --night3:#16384d;
+  --cream:#fdf6e7;
+  --ink:#2b2419;
+  --red:#c9302b;
+  --gold:#f5c95c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100dvh;position:relative;overflow-x:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
+  padding:calc(30px + env(safe-area-inset-top)) 18px calc(48px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,var(--night1) 0%,var(--night2) 46%,var(--night3) 100%);
+  color:var(--cream);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.moon{position:absolute;top:6%;right:9%;width:66px;height:66px;border-radius:50%;
+  background:radial-gradient(circle at 36% 34%, #fffdf2, #efe2b8 62%, #d9c68f);
+  box-shadow:0 0 40px rgba(255,246,214,.55), 0 0 90px rgba(255,246,214,.25)}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;
+  animation:twk 3s ease-in-out infinite}
+@keyframes twk{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.flake{position:absolute;top:-14px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate3d(0,-14vh,0)}100%{transform:translate3d(var(--drift,20px),114vh,0)}}
+.village{position:fixed;left:0;right:0;bottom:0;width:100%;z-index:1;pointer-events:none}
+.win{animation:glow 4s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.92}50%{opacity:.6}}
+.top{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+h1{font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:clamp(30px,8.6vw,41px);
+  letter-spacing:-.5px;margin:0;color:#fffdf5;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.sub{margin:0;font-family:Gaegu,Pretendard,sans-serif;font-size:20px;color:#bfd9e6}
+.letter{position:relative;z-index:2;width:min(100%,430px);background:var(--cream);color:var(--ink);
+  border-radius:4px;padding:34px 22px 24px;transform:rotate(-1.4deg);
+  box-shadow:0 24px 48px rgba(0,0,0,.5), 0 1px 0 rgba(255,255,255,.75) inset;
+  animation:rise .75s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(28px) rotate(-3.5deg)}to{opacity:1;transform:translateY(0) rotate(-1.4deg)}}
+.tape{position:absolute;top:-13px;left:50%;width:112px;height:27px;margin-left:-56px;
+  background:rgba(245,201,92,.82);transform:rotate(-2deg);box-shadow:0 1px 4px rgba(0,0,0,.3);
+  border-left:1px dashed rgba(255,255,255,.55);border-right:1px dashed rgba(255,255,255,.55)}
+.to{font-family:Gaegu,Pretendard,sans-serif;font-weight:700;font-size:34px;line-height:1.1;
+  margin:0 0 14px;color:var(--red);display:flex;align-items:baseline;gap:8px}
+.to small{font-size:22px;color:#8a7f6a;font-weight:700}
+.rule{height:2px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 14px);
+  opacity:.55;margin:0 0 16px;border-radius:2px}
+.msg{font-family:Gaegu,Pretendard,sans-serif;font-size:24px;line-height:1.74;margin:0;
+  white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.from{margin:20px 0 0;text-align:right;font-family:Gaegu,Pretendard,sans-serif;font-size:24px;color:#57503f}
+.from b{color:var(--red);font-weight:700;font-size:27px}
+@media (prefers-reduced-motion:reduce){.flake,.star,.letter,.win{animation:none}}
+
+.cover{position:relative;z-index:3;width:min(100%,404px);display:flex;flex-direction:column;align-items:center;gap:12px;
+  text-align:center;padding:28px 20px 26px;border-radius:22px;
+  background:rgba(10,20,30,.34);
+  border:1px solid rgba(255,240,210,.28);
+  box-shadow:0 22px 46px rgba(0,0,0,.42), 0 1px 0 rgba(255,255,255,.16) inset;
+  animation:coverIn .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes coverIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+body.opened .cover{display:none}
+.env{width:132px;height:96px;animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+.cover-line{font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:clamp(20px,5.4vw,23px);
+  margin:2px 0 0;color:#fff8e8;letter-spacing:-.3px}
+.cover-to{font-family:Gaegu,Pretendard,sans-serif;font-weight:700;font-size:26px;margin:0;color:var(--gold)}
+.openbtn{font-family:Jua,Pretendard,sans-serif;font-size:19px;letter-spacing:.2px;
+  min-height:54px;padding:0 34px;margin-top:6px;border:0;border-radius:999px;
+  background:linear-gradient(180deg,#ffd978,var(--gold));color:#33240c;cursor:pointer;
+  box-shadow:0 6px 0 var(--gold-deep,#c99a2e), 0 10px 18px rgba(0,0,0,.28);
+  transition:transform .08s ease, box-shadow .08s ease}
+.openbtn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--gold-deep,#c99a2e), 0 4px 10px rgba(0,0,0,.25)}
+.letter,.tag{display:none}
+body.opened .letter,body.opened .tag{display:block}
+@media (prefers-reduced-motion:reduce){.env,.cover{animation:none}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <div class="moon"></div>
+  <div id="stars"></div>
+  <div id="snow"></div>
+</div>
+
+<svg class="village" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M0,168 C60,150 120,166 190,152 C260,138 330,160 400,146 L400,190 L0,190 Z" fill="#f2f7fa"/>
+  <path d="M0,178 C80,168 150,182 230,174 C300,167 350,180 400,174 L400,190 L0,190 Z" fill="#ffffff"/>
+  <g>
+    <rect x="36" y="118" width="60" height="48" fill="#7a4132"/>
+    <path d="M30,120 L66,86 L102,120 Z" fill="#f4f8fb"/>
+    <path d="M30,120 L66,86 L102,120" fill="none" stroke="#c9d6de" stroke-width="1.4"/>
+    <rect class="win" x="52" y="132" width="13" height="14" fill="#ffd98a"/>
+    <rect class="win" x="72" y="132" width="13" height="14" fill="#ffd98a" style="animation-delay:1.2s"/>
+    <rect x="62" y="152" width="11" height="14" fill="#4a2a22"/>
+  </g>
+  <g>
+    <rect x="132" y="130" width="72" height="40" fill="#8b4b39"/>
+    <path d="M124,132 L168,98 L212,132 Z" fill="#f4f8fb"/>
+    <path d="M124,132 L168,98 L212,132" fill="none" stroke="#c9d6de" stroke-width="1.4"/>
+    <rect class="win" x="146" y="142" width="15" height="13" fill="#ffd98a" style="animation-delay:.6s"/>
+    <rect class="win" x="176" y="142" width="15" height="13" fill="#ffd98a" style="animation-delay:1.8s"/>
+  </g>
+  <g>
+    <rect x="252" y="112" width="56" height="58" fill="#6f3a2d"/>
+    <path d="M246,114 L280,80 L314,114 Z" fill="#f4f8fb"/>
+    <path d="M246,114 L280,80 L314,114" fill="none" stroke="#c9d6de" stroke-width="1.4"/>
+    <rect class="win" x="266" y="128" width="13" height="14" fill="#ffd98a" style="animation-delay:2.2s"/>
+    <rect class="win" x="286" y="128" width="13" height="14" fill="#ffd98a" style="animation-delay:.9s"/>
+    <rect x="274" y="152" width="12" height="18" fill="#43251e"/>
+  </g>
+  <g>
+    <path d="M348,170 L366,120 L384,170 Z" fill="#1d5f45"/>
+    <path d="M352,148 L366,110 L380,148 Z" fill="#1d5f45"/>
+    <path d="M356,130 L366,102 L376,130 Z" fill="#1f6b4d"/>
+    <path d="M338,170 L352,170 L352,176 L338,176 Z" fill="#f2f7fa"/>
+  </g>
+  <g>
+    <path d="M6,172 L22,134 L38,172 Z" fill="#1d5f45"/>
+    <path d="M10,158 L22,126 L34,158 Z" fill="#1f6b4d"/>
+    <circle cx="22" cy="140" r="2.4" fill="#f5c95c"/>
+  </g>
+  <g fill="#f5c95c">
+    <circle cx="112" cy="170" r="2.6"/><circle cx="232" cy="168" r="2.6"/>
+    <circle cx="322" cy="172" r="2.6"/><circle cx="46" cy="176" r="2.4"/>
+  </g>
+</svg>
+
+<header class="top">
+  <h1>메리 크리스마스</h1>
+  <p class="sub">2026년 12월 25일, 재용이 보냄</p>
+</header>
+
+<section class="cover" id="cover">
+  <svg class="env" viewBox="0 0 132 96" aria-hidden="true">
+    <rect x="4" y="10" width="124" height="82" rx="7" fill="#fdf6e7"/>
+    <path d="M4 17 L66 60 L128 17" fill="none" stroke="#d9c7a6" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M4 89 L48 54 M128 89 L84 54" stroke="#e3d3b4" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="66" cy="62" r="15" fill="#c8302a"/>
+    <path d="M66 52 v20 M58 57 l16 10 M74 57 l-16 10" stroke="#fdf6e7" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M24 22 l2.2 5 5 .5-3.7 3.3 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.3 5-.5z" fill="#f2c65a"/>
+  </svg>
+  <p class="cover-line">크리스마스 카드가 도착했어요</p>
+  <p class="cover-to">To. 서우</p>
+  <button class="openbtn" id="openbtn" type="button">카드 보기</button>
+</section>
+
+<main class="letter">
+  <div class="tape" aria-hidden="true"></div>
+  <div class="to"><small>To.</small><span>서우</span></div>
+  <div class="rule"></div>
+  <p class="msg">서우야, 메리 크리스마스! 🎅 어제 발표 준비하느라 고생 많았지. 항상 잘 도와줘서 고맙고, 오늘은 다른 건 다 잊고 맛있는 거 많이 먹으며 행복한 하루 보내! 😁</p>
+  <p class="from">from. <b>재용</b></p>
+</main>
+
+<script>
+  (function(){
+    var st = document.getElementById('stars');
+    for (var i = 0; i < 46; i++) {
+      var s = document.createElement('span');
+      s.className = 'star';
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.top = (Math.random() * 52) + '%';
+      var sc = (0.7 + Math.random() * 1.3).toFixed(2);
+      s.style.transform = 'scale(' + sc + ')';
+      s.style.animationDelay = (-Math.random() * 4).toFixed(1) + 's';
+      st.appendChild(s);
+    }
+    var wrap = document.getElementById('snow');
+    for (var j = 0; j < 44; j++) {
+      var d = document.createElement('span');
+      d.className = 'flake';
+      var size = 3 + Math.random() * 5;
+      d.style.left = (Math.random() * 100) + '%';
+      d.style.width = size + 'px';
+      d.style.height = size + 'px';
+      d.style.opacity = (0.4 + Math.random() * 0.5).toFixed(2);
+      d.style.animationDuration = (7 + Math.random() * 9).toFixed(1) + 's';
+      d.style.animationDelay = (-Math.random() * 16).toFixed(1) + 's';
+      d.style.setProperty('--drift', (Math.random() * 100 - 50).toFixed(0) + 'px');
+      wrap.appendChild(d);
+    }
+  })();
+</script>
+
+<script>
+  (function(){
+    var btn = document.getElementById('openbtn');
+    if (!btn) return;
+    btn.addEventListener('click', function(){
+      document.body.classList.add('opened');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  })();
+</script>
+</body>
+</html>
